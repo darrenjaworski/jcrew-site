@@ -21,7 +21,7 @@ jobs:
         with:
           node-version-file: ".nvmrc"
       - run: npm ci
-      - run: PUBLIC_URL="https://julianne.media" npm run build
+      - run: PUBLIC_URL="https://julianne-reynolds.com" npm run build
 
       - name: Deploy 🚀
         uses: JamesIves/github-pages-deploy-action@v4

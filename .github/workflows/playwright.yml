@@ -28,7 +28,7 @@ jobs:
         run: npx playwright test
         env:
           CI: true
-          PLAYWRIGHT_URL: https://julianne.media
+          PLAYWRIGHT_URL: https://julianne-reynolds.com
           HOME: /root
       - uses: actions/upload-artifact@v4
         if: always()

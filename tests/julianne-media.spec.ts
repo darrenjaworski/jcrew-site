@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const url = process.env.PLAYWRIGHT_URL || "https://julianne.media";
+const url = process.env.PLAYWRIGHT_URL || "https://julianne-reynolds.com";
 
 test("renders the page", async ({ page }) => {
   await page.goto(url);
