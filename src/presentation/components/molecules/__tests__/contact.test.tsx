@@ -8,6 +8,6 @@ describe("contact", () => {
     const email = screen.getByTestId("contact-email-manager");
 
     expect(email).toBeInTheDocument();
-    expect(email.textContent).toEqual("theatrical@uiatalent.com");
+    expect(email.textContent).toEqual("christopher@csmanagementnyc.com");
   });
 });
