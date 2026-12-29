@@ -2,6 +2,10 @@
 
 [![tests](https://github.com/darrenjaworski/jcrew-site/actions/workflows/unit-tests.yml/badge.svg)](https://github.com/darrenjaworski/jcrew-site/actions/workflows/unit-tests.yml)
 
+## Plans
+
+- [Refactor to static HTML](docs/static-html-refactor.md)
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
