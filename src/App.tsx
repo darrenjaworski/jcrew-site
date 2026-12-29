@@ -1,7 +1,7 @@
-import { DressingRoom } from "./presentation/prototype/dressingRoom";
+import { Marquee } from "./presentation/prototype/marquee";
 
 function App() {
-  return <DressingRoom />;
+  return <Marquee />;
 }
 
 export default App;
