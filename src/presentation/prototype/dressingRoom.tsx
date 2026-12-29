@@ -41,6 +41,27 @@ const videos = [
   { id: "9bVsvoPwEVU", song: "Someone Woke Up", from: "Do I Hear a Waltz?", with: "Accompanied by Reagan Castille at The Chain Theatre, NYC" },
 ];
 
+// TODO: paste her real profile URLs here. A blank url renders as a non-clickable placeholder.
+const socials = [
+  { name: "Instagram", url: "", icon: <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17 7h.01" /></> },
+  { name: "TikTok", url: "", icon: <><path d="M14 4v11a4 4 0 1 1-4-4" /><path d="M14 4c.5 3 2.5 4.5 5 4.7" /></> },
+  { name: "YouTube", url: "", icon: <><rect x="2.5" y="5.5" width="19" height="13" rx="4" /><path d="m10 9 5 3-5 3z" /></> },
+  { name: "Facebook", url: "", icon: <path d="M15 4h-1.500A3.500 3.500 0 0 0 10 7.500V20M7 12h7" /> },
+];
+
+const Socials = () => (
+  <ul className="socials">
+    {socials.map(({ name, url, icon }) => (
+      <li key={name}>
+        <a href={url || undefined} target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg>
+          {name}
+        </a>
+      </li>
+    ))}
+  </ul>
+);
+
 const Video = ({ id, song, from, with: by }: (typeof videos)[number]) => {
   const [on, setOn] = useState(false);
   return (
@@ -96,6 +117,7 @@ export const DressingRoom = () => (
           <a className="btn" href="#watch">Watch me sing</a>
           <a className="btn ghost" href="#lessons">Book a voice lesson</a>
         </div>
+        <Socials />
       </div>
       <div className="vanity">
         <div className="mirror">
@@ -194,10 +216,15 @@ export const DressingRoom = () => (
           <a href={HEADSHOT} target="_blank" rel="noreferrer">Download headshot and résumé</a>
         </div>
       </div>
+      <div className="follow">
+        <h3>Follow along</h3>
+        <Socials />
+      </div>
     </section>
 
     <footer>
       <p>Julianne Reynolds</p>
+      <Socials />
       <small>Headshots by Leslie Hassler Studio, makeup by Juliet Jane, retouching by Fyzal J.</small>
     </footer>
   </div>

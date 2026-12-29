@@ -78,3 +78,11 @@ footer p { font-size:2.4rem; margin:0 0 .5rem; color:var(--blush); }
   nav .mark { display:none; }
 }
 @media (prefers-reduced-motion:reduce) { .mirror i { animation:none; } html { scroll-behavior:auto; } }
+
+.socials { list-style:none; margin:1.6rem 0 0; padding:0; display:flex; flex-wrap:wrap; gap:.6rem; }
+.socials a { display:flex; align-items:center; gap:.45rem; padding:.4rem .9rem; border:2px solid currentColor; border-radius:99px; font-weight:600; font-size:.95rem; text-decoration:none; }
+.socials a[href]:hover { background:var(--butter); color:var(--plum); }
+.socials svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.contact .socials, .dr footer .socials { justify-content:center; }
+.dr footer .socials { margin:1rem 0 1.5rem; }
+.contact .follow { text-align:center; margin-top:2.5rem; }
