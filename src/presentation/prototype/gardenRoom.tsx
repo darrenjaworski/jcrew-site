@@ -1,5 +1,5 @@
 import { CSSProperties, useState } from "react";
-import "./dressingRoom.css";
+import "./gardenRoom.css";
 import headshot from "../imgs/bio-image-2.jpg";
 import profile from "../imgs/bio-image.jpg";
 import carousel from "../imgs/media/carousel.jpg";
@@ -8,7 +8,6 @@ import backstage from "../imgs/media/backstage.jpg";
 import phil from "../imgs/media/phil.jpg";
 import yes from "../imgs/media/yes-musical.jpg";
 import oklahoma from "../imgs/hero/oklahoma-interactive.jpg";
-import sound from "../imgs/media/sound.jpg";
 import press from "../imgs/media/oklahoman.jpg";
 
 const RESUME =
@@ -17,29 +16,41 @@ const HEADSHOT =
   "https://drive.google.com/file/d/1UVRAucV2XZGoibcKIZOf0q8k1Pu37PtK/view?usp=drive_link";
 const LESSONS = "mailto:julianne.e.reynolds@gmail.com?subject=Voice%20lessons";
 
-const photos = [
-  { src: carousel, alt: "Julianne as Julie Jordan in Carousel", note: "Julie Jordan, Carousel", credit: "Miki Galloway, 2022" },
-  { src: masterclass, alt: "Julianne singing in Master Class", note: "Sharon, Master Class", credit: "Miki Galloway, 2021" },
-  { src: backstage, alt: "Julianne backstage at The Sound of Music", note: "backstage!", credit: "Bailey Maxwell, 2023" },
-  { src: oklahoma, alt: "Oklahoma! Interactive on stage", note: "Oklahoma! on tour", credit: "Miki Galloway" },
-  { src: phil, alt: "The OKC Philharmonic Independence Day concert", note: "Red, White & Boom", credit: "Alonzo J. Adams, The Oklahoman, 2023" },
-  { src: yes, alt: "Julianne singing in Yes! The Musical", note: "Yes! The Musical", credit: "2022" },
-  { src: sound, alt: "The Sound of Music on stage", note: "The Sound of Music", credit: "Miki Galloway, 2023" },
-  { src: press, alt: "The Oklahoman feature on Oklahoma! Interactive", note: "in the paper!", credit: "The Oklahoman" },
-];
-
-const credits = [
-  ["Julie Jordan", "Carousel", "Lyric Theatre of Oklahoma", "2022"],
-  ["Ashley, the bride", "Yes! The Musical in Concert", "Oklahoma City", "2022"],
-  ["Female swing", "Oklahoma! Interactive", "Lyric Theatre outreach tour", "2022–23"],
-  ["Sharon Graham", "Master Class", "Lyric Theatre of Oklahoma", "2021"],
-  ["Soloist", "Christmas Choral Concert", "St. Luke’s United Methodist, OKC", "2022"],
+const shows = [
+  { name: "Carousel", img: carousel, focus: "50% 20%", role: "Julie Jordan", line: "Lyric Theatre of Oklahoma, 2022", credit: "Miki Galloway" },
+  { name: "Master Class", img: masterclass, focus: "50% 30%", role: "Sharon Graham", line: "Lyric Theatre of Oklahoma, 2021", credit: "Miki Galloway" },
+  { name: "The Sound of Music", img: backstage, focus: "50% 30%", role: "Backstage", line: "Lyric Theatre of Oklahoma, 2023", credit: "Bailey Maxwell" },
+  { name: "Oklahoma!", img: oklahoma, focus: "55% 50%", role: "Female swing", line: "Lyric Theatre’s Oklahoma! Interactive tour, 2022–23", credit: "Miki Galloway" },
+  { name: "Yes! The Musical", img: yes, focus: "40% 50%", role: "Ashley, the bride", line: "In concert in Oklahoma City, 2022", credit: "Yes! The Musical" },
+  { name: "Red, White & Boom", img: phil, focus: "50% 50%", role: "Independence Day concert", line: "OKC Philharmonic at Scissortail Park, 2023", credit: "Alonzo J. Adams for The Oklahoman" },
+  { name: "In the paper", img: press, focus: "50% 0%", role: "Oklahoma! turns 80", line: "The Oklahoman’s feature, with our touring cast", credit: "The Oklahoman" },
 ];
 
 const videos = [
   { id: "3Y97SEG7_xg", song: "What Baking Can Do", from: "Waitress", with: "Accompanied by Matthew Stephenson" },
   { id: "9bVsvoPwEVU", song: "Someone Woke Up", from: "Do I Hear a Waltz?", with: "Accompanied by Reagan Castille at The Chain Theatre, NYC" },
 ];
+
+// TODO: paste her real profile URLs here. A blank url renders as a non-clickable placeholder.
+const socials = [
+  { name: "Instagram", url: "", icon: <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17 7h.01" /></> },
+  { name: "TikTok", url: "", icon: <><path d="M14 4v11a4 4 0 1 1-4-4" /><path d="M14 4c.5 3 2.5 4.5 5 4.7" /></> },
+  { name: "YouTube", url: "", icon: <><rect x="2.5" y="5.5" width="19" height="13" rx="4" /><path d="m10 9 5 3-5 3z" /></> },
+  { name: "Facebook", url: "", icon: <path d="M15 4h-1.500A3.500 3.500 0 0 0 10 7.500V20M7 12h7" /> },
+];
+
+const Socials = () => (
+  <ul className="socials">
+    {socials.map(({ name, url, icon }) => (
+      <li key={name}>
+        <a href={url || undefined} target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg>
+          {name}
+        </a>
+      </li>
+    ))}
+  </ul>
+);
 
 const Video = ({ id, song, from, with: by }: (typeof videos)[number]) => {
   const [on, setOn] = useState(false);
@@ -64,6 +75,41 @@ const Video = ({ id, song, from, with: by }: (typeof videos)[number]) => {
   );
 };
 
+const ShowPicker = () => {
+  const [i, setI] = useState(0);
+  const show = shows[i];
+  return (
+    <section id="shows" className="shows">
+      <h2>Pick a show</h2>
+      <div className="picker" role="group" aria-label="Shows">
+        {shows.map((s, n) => (
+          <button key={s.name} aria-pressed={n === i} onClick={() => setI(n)}>
+            <img src={s.img} alt="" style={{ objectPosition: s.focus }} />
+            <span>{s.name}</span>
+          </button>
+        ))}
+      </div>
+      <figure className="stage" aria-live="polite">
+        <img key={show.name} src={show.img} alt={`${show.name}: ${show.role}`} style={{ objectPosition: show.focus }} />
+        <figcaption>
+          <h3>{show.name}</h3>
+          <p className="part">{show.role}</p>
+          <p>{show.line}</p>
+          <small>Photo: {show.credit}</small>
+        </figcaption>
+      </figure>
+      <div className="more">
+        <p>Also: soloist, Christmas Choral Concert at St. Luke’s United Methodist, OKC, 2022.</p>
+        <blockquote>
+          “…she lifts the wistful ‘What’s the Use of Wond’rin’ to great heights.”
+          <a href="https://www.oklahoman.com/story/entertainment/2022/07/08/dazzling-classic-carousel-worth-a-whirl-for-okc-musical-theater-fans/65368129007/" target="_blank" rel="noreferrer">Brandy McDonnell, The Oklahoman</a>
+        </blockquote>
+        <a className="btn" href={RESUME} target="_blank" rel="noreferrer">See my full résumé</a>
+      </div>
+    </section>
+  );
+};
+
 // bulbs trace the mirror: up the left side, over the arch, down the right
 const bulbs = Array.from({ length: 23 }, (_, i) => {
   const arch = i >= 6 && i <= 16;
@@ -76,13 +122,13 @@ const bulbs = Array.from({ length: 23 }, (_, i) => {
   return { left: `${left}%`, top, "--i": i } as CSSProperties;
 });
 
-export const DressingRoom = () => (
+export const GardenRoom = () => (
   <div className="dr">
     <nav>
       <a className="mark" href="#top"><img src="jr-icon.jpg" alt="Julianne Reynolds, home" /></a>
       <a href="#about">About</a>
       <a href="#watch">Watch</a>
-      <a href="#photos">Photos</a>
+      <a href="#shows">Shows</a>
       <a href="#lessons">Lessons</a>
       <a className="pill" href="#contact">Contact</a>
     </nav>
@@ -96,6 +142,7 @@ export const DressingRoom = () => (
           <a className="btn" href="#watch">Watch me sing</a>
           <a className="btn ghost" href="#lessons">Book a voice lesson</a>
         </div>
+        <Socials />
       </div>
       <div className="vanity">
         <div className="mirror">
@@ -136,33 +183,7 @@ export const DressingRoom = () => (
       <div className="videos">{videos.map((v) => <Video key={v.id} {...v} />)}</div>
     </section>
 
-    <section id="photos">
-      <h2>From the scrapbook</h2>
-      <div className="scrapbook">
-        {photos.map((p) => (
-          <figure className="polaroid" key={p.note}>
-            <img src={p.src} alt={p.alt} />
-            <figcaption>{p.note}<small>{p.credit}</small></figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-
-    <section className="roles">
-      <h2>Where you’ve seen me</h2>
-      <ul>
-        {credits.map(([role, show, where, year]) => (
-          <li key={show}>
-            <strong>{show}</strong><span>{role}</span><span>{where}</span><span>{year}</span>
-          </li>
-        ))}
-      </ul>
-      <blockquote>
-        “…she lifts the wistful ‘What’s the Use of Wond’rin’ to great heights.”
-        <a href="https://www.oklahoman.com/story/entertainment/2022/07/08/dazzling-classic-carousel-worth-a-whirl-for-okc-musical-theater-fans/65368129007/" target="_blank" rel="noreferrer">Brandy McDonnell, The Oklahoman</a>
-      </blockquote>
-      <a className="btn" href={RESUME} target="_blank" rel="noreferrer">See my full résumé</a>
-    </section>
+    <ShowPicker />
 
     <section id="lessons" className="lessons">
       <div className="ticket">
@@ -194,10 +215,15 @@ export const DressingRoom = () => (
           <a href={HEADSHOT} target="_blank" rel="noreferrer">Download headshot and résumé</a>
         </div>
       </div>
+      <div className="follow">
+        <h3>Follow along</h3>
+        <Socials />
+      </div>
     </section>
 
     <footer>
       <p>Julianne Reynolds</p>
+      <Socials />
       <small>Headshots by Leslie Hassler Studio, makeup by Juliet Jane, retouching by Fyzal J.</small>
     </footer>
   </div>
