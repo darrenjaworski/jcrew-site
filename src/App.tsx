@@ -1,15 +1,7 @@
-import { ThemeProvider } from "@emotion/react";
-import { GlobalStyles } from "./presentation/components/atoms/globalStyles";
-import { Home } from "./presentation/pages/home";
-import { theme } from "./presentation/theme/theme";
+import { CarouselSite } from "./presentation/prototype/carouselSite";
 
 function App() {
-  return (
-    <ThemeProvider theme={theme}>
-      <GlobalStyles />
-      <Home />
-    </ThemeProvider>
-  );
+  return <CarouselSite />;
 }
 
 export default App;

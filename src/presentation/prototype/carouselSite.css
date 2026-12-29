@@ -1,0 +1,78 @@
+:root { --lilac:#f1eeff; --ink:#27195c; --cherry:#cf2459; --peri:#b9c6ff; --pistachio:#d8f2cc; --marigold:#ffc247; }
+*, *::before, *::after { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--lilac); color:var(--ink); font:400 1.1rem/1.6 "Hanken Grotesk", system-ui, sans-serif; }
+.cs { overflow-x:clip; }
+.cs img { display:block; max-width:100%; }
+.cs a { color:inherit; }
+.cs :focus-visible { outline:3px solid var(--cherry); outline-offset:3px; }
+h1,h2,h3,.reviews p,dt { font-family:Gloock, Georgia, serif; font-weight:400; }
+h2 { text-align:center; font-size:clamp(2.2rem,5vw,3.6rem); line-height:1.1; margin:0 0 2.2rem; }
+.cs section { padding:5rem max(1.25rem, calc((100% - 1100px)/2)); }
+/* carousel-tent awning: stripes with a scalloped hem */
+.awning { --w:64px; height:66px; background:repeating-linear-gradient(90deg,var(--cherry) 0 var(--w),#fff 0 calc(var(--w)*2));
+  -webkit-mask:linear-gradient(#000 0 0) top/100% 34px no-repeat, radial-gradient(circle at 50% 0,#000 31.5px,#0000 32px) 0 34px/var(--w) 32px repeat-x;
+          mask:linear-gradient(#000 0 0) top/100% 34px no-repeat, radial-gradient(circle at 50% 0,#000 31.5px,#0000 32px) 0 34px/var(--w) 32px repeat-x; }
+.flip { rotate:180deg; }
+nav { display:flex; justify-content:center; align-items:center; gap:clamp(1rem,5vw,3.5rem); padding:.8rem 1rem; font-weight:700; }
+nav a { text-decoration:none; } nav a:hover { text-decoration:underline; }
+nav .mark { background:#fff; border-radius:99px; padding:.5rem 1rem; } nav .mark img { height:30px; }
+header { text-align:center; padding:1.5rem 1.25rem 5rem; }
+h1 { font-size:clamp(3.3rem,9vw,7rem); line-height:1; margin:0; }
+header > p { font-size:clamp(1.3rem,2.4vw,1.9rem); color:var(--cherry); font-weight:700; margin:.2rem 0 1.4rem; }
+.arches { display:flex; justify-content:center; align-items:flex-end; gap:clamp(.6rem,2vw,1.8rem); }
+.arches img { object-fit:cover; border-radius:999px 999px 20px 20px; border:8px solid #fff; }
+.arches img:nth-child(1), .arches img:nth-child(3) { width:27%; max-width:220px; aspect-ratio:3/4; }
+.arches img:nth-child(2) { width:36%; max-width:280px; aspect-ratio:2/3; object-position:50% 15%; }
+.actions { display:flex; flex-wrap:wrap; justify-content:center; gap:1rem; margin-top:1.4rem; }
+.btn { display:inline-block; background:var(--cherry); color:#fff !important; border:2px solid var(--cherry); border-radius:99px; padding:.8rem 1.8rem; font-weight:700; text-decoration:none; }
+.btn.ghost { background:transparent; color:var(--ink) !important; border-color:var(--ink); }
+.btn:hover { filter:brightness(1.1); }
+.cs #shows { background:#fff; border-radius:48px 48px 0 0; }
+.picker { display:grid; grid-template-columns:repeat(6,1fr); gap:.8rem; margin-bottom:2rem; }
+.picker button { background:none; border:0; padding:0; font:700 .9rem/1.3 "Hanken Grotesk", sans-serif; color:var(--ink); cursor:pointer; }
+.picker img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:50%; border:4px solid #fff; box-shadow:0 0 0 3px var(--peri); margin-bottom:.6rem; }
+.picker [aria-pressed="true"] { color:var(--cherry); }
+.picker [aria-pressed="true"] img { box-shadow:0 0 0 5px var(--cherry); }
+.stage { margin:0; display:grid; grid-template-columns:1.35fr 1fr; background:var(--ink); color:#fff; border-radius:32px; overflow:hidden; }
+.stage > img { width:100%; height:540px; object-fit:cover; animation:in .45s ease-out; }
+@keyframes in { from { opacity:0; } }
+.stage figcaption { align-self:center; padding:2.5rem; }
+.stage h3 { font-size:2.6rem; line-height:1.1; margin:0 0 1rem; color:var(--marigold); }
+.stage small { display:block; opacity:.75; margin-bottom:1.5rem; }
+.cs section.reviews { display:grid; grid-template-columns:1fr 1fr; gap:2rem; background:var(--peri); }
+.reviews blockquote { margin:0; text-align:center; }
+.reviews p { font-size:clamp(1.6rem,3vw,2.4rem); line-height:1.3; margin:0 0 1rem; }
+.videos { display:grid; grid-template-columns:1fr 1fr; gap:2rem; }
+.video { margin:0; text-align:center; }
+.frame { position:relative; aspect-ratio:16/9; border-radius:24px; overflow:hidden; background:var(--ink); }
+.frame iframe, .frame button, .frame button img { position:absolute; inset:0; width:100%; height:100%; border:0; padding:0; object-fit:cover; cursor:pointer; }
+.frame span { position:absolute; inset:0; margin:auto; width:72px; height:72px; border-radius:50%; display:grid; place-items:center; background:var(--marigold); color:var(--ink); font-size:1.6rem; }
+.video figcaption { padding-top:1rem; }
+.video strong, .video em { display:block; } .video strong { font-size:1.25rem; }
+.cs section.about { display:grid; grid-template-columns:1.3fr .7fr; gap:4rem; align-items:center; background:#fff; }
+.about h2 { text-align:left; }
+.about p { max-width:60ch; }
+.about > img { border-radius:50%; aspect-ratio:1; object-fit:cover; width:100%; max-width:340px; box-shadow:0 0 0 12px var(--marigold); justify-self:center; }
+.cs section.lessons { background:var(--pistachio); text-align:center; }
+.lessons h2 { margin-bottom:1rem; }
+.lessons ul { list-style:none; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:.8rem; margin:1.5rem 0 2rem; }
+.lessons li { background:#fff; border-radius:99px; padding:.5rem 1.2rem; font-weight:700; }
+.contact dl { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin:0; text-align:center; }
+.contact dt { font-size:1.7rem; margin-bottom:.4rem; }
+.contact dd { margin:0; overflow-wrap:anywhere; } .contact dd a { display:block; color:var(--cherry); font-weight:700; }
+footer { text-align:center; font-size:.9rem; padding:0 1.25rem 2.5rem; }
+@media (max-width:820px) {
+  .cs section { padding-top:3.5rem; padding-bottom:3.5rem; }
+  .awning { --w:44px; height:46px; -webkit-mask:linear-gradient(#000 0 0) top/100% 24px no-repeat, radial-gradient(circle at 50% 0,#000 21.5px,#0000 22px) 0 24px/var(--w) 22px repeat-x;
+    mask:linear-gradient(#000 0 0) top/100% 24px no-repeat, radial-gradient(circle at 50% 0,#000 21.5px,#0000 22px) 0 24px/var(--w) 22px repeat-x; }
+  nav { justify-content:space-between; gap:.5rem; font-size:.95rem; }
+  .arches { gap:.4rem; } .arches img { border-width:4px; }
+  .arches img:nth-child(1), .arches img:nth-child(3) { width:28%; }
+  .arches img:nth-child(2) { width:42%; }
+  .picker { grid-template-columns:repeat(3,1fr); }
+  .stage, .videos, .contact dl, .cs section.reviews, .cs section.about { grid-template-columns:1fr; }
+  .stage > img { height:380px; }
+  .about h2 { text-align:center; }
+}
+@media (prefers-reduced-motion:reduce) { .stage > img { animation:none; } html { scroll-behavior:auto; } }
