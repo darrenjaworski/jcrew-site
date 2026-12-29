@@ -1,15 +1,7 @@
-import { ThemeProvider } from "@emotion/react";
-import { GlobalStyles } from "./presentation/components/atoms/globalStyles";
-import { Home } from "./presentation/pages/home";
-import { theme } from "./presentation/theme/theme";
+import { DressingRoom } from "./presentation/prototype/dressingRoom";
 
 function App() {
-  return (
-    <ThemeProvider theme={theme}>
-      <GlobalStyles />
-      <Home />
-    </ThemeProvider>
-  );
+  return <DressingRoom />;
 }
 
 export default App;
